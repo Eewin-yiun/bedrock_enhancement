@@ -35,3 +35,11 @@ Compatibility:
 2. Put `bedrock_enhancement-x.x.x.jar` into `mods` folder
 3. Launch the game
 ---
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+## 许可协议
+
+本项目基于 MIT 协议开源 — 详见 [LICENSE](LICENSE) 文件。
