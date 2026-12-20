@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    "CEC",
+    "BBB"
+  ],
+  "key": {
+    "G": {
+      "item": "bedrock_enhancement:bedrock_glass"
+    },
+    "C": {
+      "item": "minecraft:end_crystal"
+    },
+    "E": {
+      "item": "minecraft:dragon_egg"
+    },
+    "B": {
+      "item": "minecraft:bedrock"
+    }
+  },
+  "result": {
+    "item": "bedrock_enhancement:bedrock_crystal",
+    "count": 1
+  }
+}

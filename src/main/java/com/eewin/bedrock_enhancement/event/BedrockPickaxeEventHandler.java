@@ -6,6 +6,7 @@ import com.eewin.bedrock_enhancement.registry.ModBlocks;
 import com.eewin.bedrock_enhancement.registry.ModEnchants;
 import com.eewin.bedrock_enhancement.registry.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -143,6 +144,19 @@ public class BedrockPickaxeEventHandler {
                     pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
                     new ItemStack(ModItems.BEDROCK_POWDER.get(), 1));
             serverLevel.addFreshEntity(drop);
+
+            // 授予「征服基岩」进度。
+            // 用 minecraft:impossible 触发器 + 代码授予，原因：
+            //   1. MC 1.20.1 没有任何「破坏指定方块」的进度触发器
+            //   2. 也不能用「获得基岩粉末」检测 —— 粉末可由 9 个碎渣合成，会误触发
+            // 因此只在真正挖掉原版基岩（且手持基岩工具）时精确授予。
+            if (event.getState().is(Blocks.BEDROCK)) {
+                Advancement conquer = serverLevel.getServer().getAdvancements()
+                        .getAdvancement(new ResourceLocation(BedrockEnhancement.MOD_ID, "story/conquer_bedrock"));
+                if (conquer != null) {
+                    player.getAdvancements().award(conquer, "conquered");
+                }
+            }
             return;
         }
 

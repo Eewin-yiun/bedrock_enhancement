@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 5,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": { "predicate_type": "minecraft:block_match", "block": "minecraft:bedrock" },
+        "state": { "Name": "bedrock_enhancement:bedrock_debris" }
+      },
+      {
+        "target": { "predicate_type": "minecraft:block_match", "block": "bedrock_enhancement:bedrock_sandstone" },
+        "state": { "Name": "bedrock_enhancement:bedrock_debris" }
+      },
+      {
+        "target": { "predicate_type": "minecraft:block_match", "block": "bedrock_enhancement:quasi_bedrock_block" },
+        "state": { "Name": "bedrock_enhancement:bedrock_debris" }
+      }
+    ]
+  }
+}

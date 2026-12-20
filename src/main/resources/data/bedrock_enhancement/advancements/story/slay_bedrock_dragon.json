@@ -1,0 +1,21 @@
+{
+    "parent": "bedrock_enhancement:story/conquer_bedrock",
+    "display": {
+        "icon": { "item": "bedrock_enhancement:bedrock_sword" },
+        "title": { "translate": "advancement.bedrock_enhancement.slay_bedrock_dragon" },
+        "description": { "translate": "advancement.bedrock_enhancement.slay_bedrock_dragon.desc" },
+        "frame": "challenge",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "killed_dragon": {
+            "trigger": "minecraft:player_killed_entity",
+            "conditions": {
+                "entity": { "type": "bedrock_enhancement:bedrock_dragon" }
+            }
+        }
+    },
+    "rewards": { "experience": 500 }
+}

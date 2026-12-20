@@ -1,0 +1,50 @@
+{
+  "has_precipitation": false,
+  "temperature": 2.0,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 10289152,
+    "water_color": 4159204,
+    "water_fog_color": 329011,
+    "sky_color": 4857872,
+    "grass_color": 3809296,
+    "foliage_color": 3809296,
+    "grass_color_modifier": "none"
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "bedrock_enhancement:molten_golem",
+        "weight": 50,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
+      "minecraft:canyon"
+    ],
+    "liquid": []
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "bedrock_enhancement:bedrock_debris_dense"
+    ],
+    [
+      "bedrock_enhancement:bedrock_lava_rift"
+    ],
+    [],
+    [],
+    []
+  ]
+}

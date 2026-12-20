@@ -1,0 +1,21 @@
+{
+    "parent": "bedrock_enhancement:story/slay_bedrock_dragon",
+    "display": {
+        "icon": { "item": "bedrock_enhancement:bedrock_dragon_heart" },
+        "title": { "translate": "advancement.bedrock_enhancement.get_dragon_heart" },
+        "description": { "translate": "advancement.bedrock_enhancement.get_dragon_heart.desc" },
+        "frame": "challenge",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "has_dragon_heart": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [ { "items": [ "bedrock_enhancement:bedrock_dragon_heart" ] } ]
+            }
+        }
+    },
+    "rewards": { "experience": 300 }
+}

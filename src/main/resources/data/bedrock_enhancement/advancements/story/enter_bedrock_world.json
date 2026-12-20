@@ -1,0 +1,19 @@
+{
+    "parent": "bedrock_enhancement:story/get_dragon_heart",
+    "display": {
+        "icon": { "item": "bedrock_enhancement:bedrock_portal" },
+        "title": { "translate": "advancement.bedrock_enhancement.enter_bedrock_world" },
+        "description": { "translate": "advancement.bedrock_enhancement.enter_bedrock_world.desc" },
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "entered": {
+            "trigger": "minecraft:changed_dimension",
+            "conditions": { "to": "bedrock_enhancement:bedrock_world" }
+        }
+    },
+    "rewards": { "experience": 200 }
+}

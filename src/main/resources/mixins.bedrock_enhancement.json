@@ -6,8 +6,13 @@
   "refmap": "bedrock_enhancement.refmap.json",
   "mixins": [
     "BedrockBreakMixin",
-    "ArmorCapMixin"
+    "ArmorCapMixin",
+    "BedrockBreathMixin",
+    "BedrockLandingBreathMixin",
+    "BedrockBreathFireMixin"
   ],
-  "client": [],
+  "client": [
+    "BedrockCrystalRendererMixin"
+  ],
   "server": []
 }

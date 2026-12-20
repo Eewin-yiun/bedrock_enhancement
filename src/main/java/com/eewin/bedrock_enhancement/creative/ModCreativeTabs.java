@@ -95,20 +95,40 @@ public class ModCreativeTabs {
                         output.accept(ModItems.WANT_TO_BE_FURRY_RECORD.get());
 
                         // --- 附魔书 ---
-                        ItemStack minerBook = new ItemStack(Items.ENCHANTED_BOOK);
-                        net.minecraft.world.item.enchantment.Enchantment minerEnch =
-                                ForgeRegistries.ENCHANTMENTS.getValue(new ResourceLocation(BedrockEnhancement.MOD_ID, "bedrock_miner"));
-                        if (minerEnch != null) {
-                            CompoundTag enchTag = new CompoundTag();
-                            enchTag.putString("id", ForgeRegistries.ENCHANTMENTS.getKey(minerEnch).toString());
-                            enchTag.putShort("lvl", (short)1);
-                            ListTag stored = new ListTag();
-                            stored.add(enchTag);
-                            minerBook.getOrCreateTag().put("StoredEnchantments", stored);
-                            output.accept(minerBook);
-                        }
+                        addEnchantedBook(output, "bedrock_miner", 1);
+                        addEnchantedBook(output, "bedrock_breaker", 1);
+                        addEnchantedBook(output, "bedrock_breaker", 2);
+                        addEnchantedBook(output, "cloud_stride", 1);
+
+                        // --- 刷怪蛋 ---
+                        output.accept(ModItems.BEDROCK_DRAGON_SPAWN_EGG.get());
+                        output.accept(ModItems.MOLTEN_GOLEM_SPAWN_EGG.get());
+
+                        // --- 基岩水晶 ---
+                        output.accept(ModItems.BEDROCK_CRYSTAL.get());
+
+                        // --- 基岩龙之心 ---
+                        output.accept(ModItems.BEDROCK_DRAGON_HEART.get());
+
+                        // --- 基岩传送门（测试用方块物品）---
+                        output.accept(ModItems.BEDROCK_PORTAL_ITEM.get());
                     })
                     .build());
+
+    // 生成指定附魔等级的附魔书并加入创造栏
+    private static void addEnchantedBook(CreativeModeTab.Output output, String enchantPath, int level) {
+        net.minecraft.world.item.enchantment.Enchantment ench =
+                ForgeRegistries.ENCHANTMENTS.getValue(new ResourceLocation(BedrockEnhancement.MOD_ID, enchantPath));
+        if (ench == null) return;
+        ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
+        CompoundTag enchTag = new CompoundTag();
+        enchTag.putString("id", ForgeRegistries.ENCHANTMENTS.getKey(ench).toString());
+        enchTag.putShort("lvl", (short) level);
+        ListTag stored = new ListTag();
+        stored.add(enchTag);
+        book.getOrCreateTag().put("StoredEnchantments", stored);
+        output.accept(book);
+    }
 
     // 注册方法
     public static void register(IEventBus eventBus) {

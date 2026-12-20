@@ -16,11 +16,8 @@
         "hidden": false
     },
     "criteria": {
-        "broke_true_bedrock": {
-            "trigger": "minecraft:break_block",
-            "conditions": {
-                "block": "minecraft:bedrock"
-            }
+        "conquered": {
+            "trigger": "minecraft:impossible"
         }
     },
     "rewards": {

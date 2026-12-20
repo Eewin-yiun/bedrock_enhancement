@@ -42,6 +42,9 @@ public class BedrockEnhancement {
         // 注册附魔
         ModEnchants.register(modEventBus);
 
+        // 注册粒子类型（基岩龙专属龙息粒子）
+        com.eewin.bedrock_enhancement.registry.ModParticles.register(modEventBus);
+
         // 注册方块（必须在监听器注册之前）
         ModBlocks.register(modEventBus);
 
@@ -51,6 +54,9 @@ public class BedrockEnhancement {
         // 注册实体
         ModEntities.register(modEventBus);
 
+        // 注册实体属性（基岩龙等）
+        modEventBus.addListener(ModEntities::registerAttributes);
+
         // 在 FMLCommonSetupEvent 中注册 BedrockTier 到 TierSortingRegistry
         // 必须在此事件中注册，不能在 enum static{} 块里注册
         // 因为枚举类加载时序早于 Forge 注册系统就绪
@@ -58,12 +64,16 @@ public class BedrockEnhancement {
 
         // 注册到Forge事件总线（用于处理游戏事件）
         MinecraftForge.EVENT_BUS.register(this);
+
+        org.slf4j.LoggerFactory.getLogger("BedrockEnhancement").info("[BedrockDragon] 模组构造器执行完成 (v2.0.0 诊断版)");
     }
 
     // 注册管理员指令
     @net.minecraftforge.eventbus.api.SubscribeEvent
     public void onRegisterCommands(RegisterCommandsEvent event) {
         FindBedrockDebrisCommand.register(event.getDispatcher());
+        // 调试指令：基岩龙吐息测试开关
+        com.eewin.bedrock_enhancement.command.BedrockDragonBreathCommand.register(event.getDispatcher());
     }
 
     private void setup(final FMLCommonSetupEvent event) {

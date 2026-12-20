@@ -8,6 +8,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.Items;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -183,6 +184,36 @@ public class ModItems {
     // 放入唱片机（Jukebox）即可播放，稀有度 RARE
     public static final RegistryObject<Item> WANT_TO_BE_FURRY_RECORD = ITEMS.register("want_to_be_furry_record",
             WantToFurryRecordItem::new);
+
+    // ======== 刷怪蛋 ========
+
+    // 基岩龙刷怪蛋（便于召唤测试）
+    public static final RegistryObject<Item> BEDROCK_DRAGON_SPAWN_EGG = ITEMS.register("bedrock_dragon_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntities.BEDROCK_DRAGON, 0x2B2B2B, 0xF40105,
+                    new Item.Properties()));
+
+    // 熔核魔像刷怪蛋
+    public static final RegistryObject<Item> MOLTEN_GOLEM_SPAWN_EGG = ITEMS.register("molten_golem_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntities.MOLTEN_GOLEM, 0x3A3A3A, 0xFF7A20,
+                    new Item.Properties()));
+
+    // ======== 基岩水晶 ========
+
+    // 基岩水晶（可放在黑曜石/基岩上，治疗范围内的基岩龙）
+    public static final RegistryObject<Item> BEDROCK_CRYSTAL = ITEMS.register("bedrock_crystal",
+            () -> new com.eewin.bedrock_enhancement.item.BedrockCrystalItem(
+                    new Item.Properties().fireResistant()));
+
+    // ======== 基岩龙之心 ========
+
+    // 基岩龙之心（击杀基岩龙掉落，稀有材料）
+    public static final RegistryObject<Item> BEDROCK_DRAGON_HEART = ITEMS.register("bedrock_dragon_heart",
+            () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE).fireResistant()));
+
+    // 基岩传送门方块物品（仅用于放置/测试，正式激活靠扔龙心）
+    public static final RegistryObject<Item> BEDROCK_PORTAL_ITEM = ITEMS.register("bedrock_portal",
+            () -> new net.minecraft.world.item.BlockItem(ModBlocks.BEDROCK_PORTAL.get(),
+                    new Item.Properties()));
 
     // 注册方法，在主类中调用
     public static void register(IEventBus eventBus) {

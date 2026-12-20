@@ -55,6 +55,17 @@ public class ModBlocks {
     public static final RegistryObject<Block> BEDROCK_GLASS =
             BLOCKS.register("bedrock_glass", BedrockGlassBlock::new);
 
+    // 基岩传送门：往 2x2 岩浆里扔基岩龙之心激活，走进去到达基岩世界
+    public static final RegistryObject<Block> BEDROCK_PORTAL =
+            BLOCKS.register("bedrock_portal",
+                    () -> new com.eewin.bedrock_enhancement.block.BedrockPortalBlock(
+                            net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                                    .noCollission()
+                                    .lightLevel(s -> 15)
+                                    .strength(-1.0F, 3600000.0F)
+                                    .noLootTable()
+                                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+
     // 基岩半砖：用基岩块合成，防爆，只能基岩镐挖掘
     public static final RegistryObject<Block> BEDROCK_SLAB =
             BLOCKS.register("bedrock_slab", BedrockSlabBlock::new);
